@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MARWOC | Phase 1 Self-Quiz</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Source+Sans+3:wght@400;500;600&display=swap');
+
+  :root {
+    --black: #0a0a0a;
+    --charcoal: #1a1a1a;
+    --dark: #242424;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dim: #7a6330;
+    --white: #f5f0e8;
+    --white-dim: #c8c0b0;
+    --red: #c0392b;
+    --green: #27ae60;
+    --border: rgba(201, 168, 76, 0.25);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--black);
+    color: var(--white);
+    font-family: 'Source Sans 3', sans-serif;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--charcoal);
+    border-bottom: 2px solid var(--gold);
+    padding: 28px 40px 24px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .header-left {}
+
+  .org-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .header h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 1px;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  .header h1 span {
+    color: var(--gold);
+  }
+
+  .sub-label {
+    font-size: 12px;
+    color: var(--white-dim);
+    margin-top: 6px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .header-badge {
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 6px 14px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    align-self: center;
+  }
+
+  /* INFO STRIP */
+  .info-strip {
+    background: var(--dark);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 40px;
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .info-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .info-field label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .info-field input {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--gold-dim);
+    color: var(--white);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 14px;
+    padding: 4px 8px;
+    outline: none;
+    width: 180px;
+    transition: border-color 0.2s;
+  }
+
+  .info-field input:focus {
+    border-bottom-color: var(--gold);
+  }
+
+  /* Date picker styling */
+  input[type="date"] {
+    background: var(--dark);
+    border: 1px solid var(--gold-dim);
+    border-radius: 2px;
+    color: var(--white);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 14px;
+    padding: 6px 10px;
+    outline: none;
+    width: auto;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    color-scheme: dark;
+  }
+
+  input[type="date"]:focus,
+  input[type="date"]:hover {
+    border-color: var(--gold);
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(75%) sepia(40%) saturate(500%) hue-rotate(5deg);
+    cursor: pointer;
+    opacity: 0.8;
+  }
+
+  /* INSTRUCTIONS */
+  .instructions {
+    padding: 20px 40px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(201, 168, 76, 0.05);
+  }
+
+  .instructions p {
+    font-size: 13px;
+    color: var(--white-dim);
+    letter-spacing: 0.5px;
+    line-height: 1.6;
+  }
+
+  .instructions strong {
+    color: var(--gold);
+  }
+
+  /* QUIZ BODY */
+  .quiz-body {
+    padding: 32px 40px 20px;
+    max-width: 860px;
+  }
+
+  .question-block {
+    margin-bottom: 36px;
+    opacity: 0;
+    transform: translateY(12px);
+    animation: fadeUp 0.4s forwards;
+  }
+
+  .question-block:nth-child(1) { animation-delay: 0.05s; }
+  .question-block:nth-child(2) { animation-delay: 0.10s; }
+  .question-block:nth-child(3) { animation-delay: 0.15s; }
+  .question-block:nth-child(4) { animation-delay: 0.20s; }
+  .question-block:nth-child(5) { animation-delay: 0.25s; }
+  .question-block:nth-child(6) { animation-delay: 0.30s; }
+  .question-block:nth-child(7) { animation-delay: 0.35s; }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .question-number {
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .question-text {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .option-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.02);
+    transition: background 0.15s, border-color 0.15s;
+    user-select: none;
+    border-radius: 2px;
+  }
+
+  .option-label:hover:not(.locked) {
+    background: rgba(201, 168, 76, 0.08);
+    border-color: var(--gold-dim);
+  }
+
+  .option-label input[type="radio"] {
+    display: none;
+  }
+
+  .option-letter {
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gold-dim);
+    min-width: 18px;
+    margin-top: 1px;
+    transition: color 0.15s;
+  }
+
+  .option-text {
+    font-size: 14px;
+    color: var(--white-dim);
+    line-height: 1.5;
+    transition: color 0.15s;
+  }
+
+  /* Selected */
+  .option-label.selected {
+    border-color: var(--gold);
+    background: rgba(201, 168, 76, 0.10);
+  }
+  .option-label.selected .option-letter,
+  .option-label.selected .option-text {
+    color: var(--white);
+  }
+
+  /* Correct / Wrong after submit */
+  .option-label.correct {
+    border-color: var(--green);
+    background: rgba(39, 174, 96, 0.12);
+  }
+  .option-label.correct .option-letter,
+  .option-label.correct .option-text {
+    color: #6ee69e;
+  }
+
+  .option-label.wrong {
+    border-color: var(--red);
+    background: rgba(192, 57, 43, 0.12);
+  }
+  .option-label.wrong .option-letter,
+  .option-label.wrong .option-text {
+    color: #e8857b;
+  }
+
+  .option-label.locked {
+    cursor: default;
+    pointer-events: none;
+  }
+
+  /* Feedback line */
+  .feedback {
+    display: none;
+    margin-top: 8px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--white-dim);
+    border-left: 3px solid var(--gold-dim);
+    background: rgba(201, 168, 76, 0.05);
+    line-height: 1.5;
+  }
+  .feedback.show { display: block; }
+
+  /* DIVIDER */
+  .q-divider {
+    height: 1px;
+    background: var(--border);
+    margin-top: 36px;
+    margin-bottom: 0;
+  }
+
+  /* SUBMIT */
+  .submit-zone {
+    padding: 28px 40px 48px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .btn-submit {
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 14px 36px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .btn-submit:hover:not(:disabled) {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+  }
+
+  .btn-submit:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .btn-reset {
+    background: transparent;
+    color: var(--white-dim);
+    border: 1px solid var(--border);
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 13px 24px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: none;
+  }
+
+  .btn-reset:hover {
+    border-color: var(--white-dim);
+    color: var(--white);
+  }
+
+  .unanswered-note {
+    font-size: 13px;
+    color: #e8857b;
+    display: none;
+    font-style: italic;
+  }
+
+  /* SCORE PANEL */
+  .score-panel {
+    display: none;
+    padding: 24px 40px 28px;
+    border-top: 2px solid var(--gold);
+    border-bottom: 1px solid var(--border);
+    background: var(--charcoal);
+    animation: fadeUp 0.5s forwards;
+  }
+
+  .score-panel.show { display: block; }
+
+  .score-top {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .score-number {
+    font-family: 'Oswald', sans-serif;
+    font-size: 56px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .score-number span {
+    font-size: 28px;
+    color: var(--white-dim);
+  }
+
+  .score-details {}
+
+  .score-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .score-headline {
+    font-family: 'Oswald', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .score-sub {
+    font-size: 13px;
+    color: var(--white-dim);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+
+  .score-bar-wrap {
+    margin-top: 16px;
+    background: rgba(255,255,255,0.06);
+    height: 6px;
+    border-radius: 0;
+    overflow: hidden;
+    max-width: 400px;
+  }
+
+  .score-bar-fill {
+    height: 100%;
+    background: var(--gold);
+    width: 0%;
+    transition: width 0.8s ease;
+  }
+
+  /* FOOTER */
+  .footer {
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .footer-left {
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+  }
+
+  .footer-right {
+    font-size: 11px;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 1px;
+  }
+
+  @media print {
+    body { background: white; color: black; }
+    .btn-submit, .btn-reset, .score-panel { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <div class="org-label">Marine Wealth Operations Command</div>
+    <h1>Phase 1 <span>Self-Quiz</span></h1>
+    <div class="sub-label">Foundation &amp; Discipline — Clear To Close Academy</div>
+  </div>
+  <div class="header-badge">7 Questions</div>
+</div>
+
+<div class="info-strip">
+  <div class="info-field">
+    <label>Name</label>
+    <input type="text" id="studentName" placeholder="Your full name" />
+  </div>
+  <div class="info-field">
+    <label>Date</label>
+    <input type="date" id="studentDate" />
+  </div>
+</div>
+
+<div class="instructions">
+  <p><strong>Instructions:</strong> Select the best answer for each question. When you've answered all 7, hit <strong>Submit</strong> to see your score and review feedback. Post your score in Discord — <strong>#operation-wholesale</strong> channel.</p>
+</div>
+
+<div class="quiz-body" id="quizBody">
+
+  <!-- Q1 -->
+  <div class="question-block" id="qblock-1">
+    <div class="question-number">Question 1 of 7</div>
+    <div class="question-text">What is wholesaling in real estate?</div>
+    <div class="options">
+      <label class="option-label" data-q="1" data-val="A">
+        <input type="radio" name="q1" value="A">
+        <span class="option-letter">A</span>
+        <span class="option-text">Flipping houses for profit after renovations</span>
+      </label>
+      <label class="option-label" data-q="1" data-val="B">
+        <input type="radio" name="q1" value="B">
+        <span class="option-letter">B</span>
+        <span class="option-text">Finding deals, locking contracts below market, and assigning them for a fee</span>
+      </label>
+      <label class="option-label" data-q="1" data-val="C">
+        <input type="radio" name="q1" value="C">
+        <span class="option-letter">C</span>
+        <span class="option-text">Acting as a licensed real estate agent</span>
+      </label>
+      <label class="option-label" data-q="1" data-val="D">
+        <input type="radio" name="q1" value="D">
+        <span class="option-letter">D</span>
+        <span class="option-text">Buying properties in bulk at auction</span>
+      </label>
+    </div>
+    <div class="feedback" id="fb-1">Wholesaling means you find distressed deals, lock in a purchase contract below market value, then assign that contract to a cash buyer for your fee — no rehab, no closing required on your end.</div>
+    <div class="q-divider"></div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="question-block" id="qblock-2">
+    <div class="question-number">Question 2 of 7</div>
+    <div class="question-text">Put the 4 steps of a wholesale deal in the correct order:</div>
+    <div class="options">
+      <label class="option-label" data-q="2" data-val="A">
+        <input type="radio" name="q2" value="A">
+        <span class="option-letter">A</span>
+        <span class="option-text">Find the Buyer → Lock the Contract → Find the Seller → Collect the Fee</span>
+      </label>
+      <label class="option-label" data-q="2" data-val="B">
+        <input type="radio" name="q2" value="B">
+        <span class="option-letter">B</span>
+        <span class="option-text">Find the Seller → Find the Buyer → Lock the Contract → Collect the Fee</span>
+      </label>
+      <label class="option-label" data-q="2" data-val="C">
+        <input type="radio" name="q2" value="C">
+        <span class="option-letter">C</span>
+        <span class="option-text">Find the Seller → Lock the Contract → Find the Buyer → Collect the Fee</span>
+      </label>
+      <label class="option-label" data-q="2" data-val="D">
+        <input type="radio" name="q2" value="D">
+        <span class="option-letter">D</span>
+        <span class="option-text">Lock the Contract → Find the Seller → Collect the Fee → Find the Buyer</span>
+      </label>
+    </div>
+    <div class="feedback" id="fb-2">The correct sequence is: Find the Seller → Lock the Contract → Find the Buyer → Collect the Fee. You must secure the contract before marketing the deal to buyers.</div>
+    <div class="q-divider"></div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="question-block" id="qblock-3">
+    <div class="question-number">Question 3 of 7</div>
+    <div class="question-text">What does MAO stand for, and why does it matter?</div>
+    <div class="options">
+      <label class="option-label" data-q="3" data-val="A">
+        <input type="radio" name="q3" value="A">
+        <span class="option-letter">A</span>
+        <span class="option-text">Maximum Assigned Offer — the most a buyer will pay you</span>
+      </label>
+      <label class="option-label" data-q="3" data-val="B">
+        <input type="radio" name="q3" value="B">
+        <span class="option-letter">B</span>
+        <span class="option-text">Max Allowable Offer — the highest price you can offer and still make money</span>
+      </label>
+      <label class="option-label" data-q="3" data-val="C">
+        <input type="radio" name="q3" value="C">
+        <span class="option-letter">C</span>
+        <span class="option-text">Market Average Output — the average sale price in the area</span>
+      </label>
+      <label class="option-label" data-q="3" data-val="D">
+        <input type="radio" name="q3" value="D">
+        <span class="option-letter">D</span>
+        <span class="option-text">Minimum Assignment Obligation — the least you can charge</span>
+      </label>
+    </div>
+    <div class="feedback" id="fb-3">MAO = Max Allowable Offer. It's your ceiling — the highest you can pay the seller while still leaving room for your fee and the buyer's profit. Exceeding MAO kills the deal.</div>
+    <div class="q-divider"></div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="question-block" id="qblock-4">
+    <div class="question-number">Question 4 of 7</div>
+    <div class="question-text">A seller says "I need $210K for my house." According to Phase 1, what should you focus on?</div>
+    <div class="options">
+      <label class="option-label" data-q="4" data-val="A">
+        <input type="radio" name="q4" value="A">
+        <span class="option-letter">A</span>
+        <span class="option-text">Negotiate the price down immediately</span>
+      </label>
+      <label class="option-label" data-q="4" data-val="B">
+        <input type="radio" name="q4" value="B">
+        <span class="option-letter">B</span>
+        <span class="option-text">Walk away — the number is too high</span>
+      </label>
+      <label class="option-label" data-q="4" data-val="C">
+        <input type="radio" name="q4" value="C">
+        <span class="option-letter">C</span>
+        <span class="option-text">Uncover their pain (foreclosure, repairs, timeline) and solve it — price follows</span>
+      </label>
+      <label class="option-label" data-q="4" data-val="D">
+        <input type="radio" name="q4" value="D">
+        <span class="option-letter">D</span>
+        <span class="option-text">Match their asking price to lock the deal</span>
+      </label>
+    </div>
+    <div class="feedback" id="fb-4">Negotiate on PAIN, not PRICE. When you understand why they're selling — foreclosure, divorce, repairs they can't afford — the price becomes flexible. Solve the problem first; the number follows.</div>
+    <div class="q-divider"></div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="question-block" id="qblock-5">
+    <div class="question-number">Question 5 of 7</div>
+    <div class="question-text">What is the difference between an Assignment of Contract and a Double Close?</div>
+    <div class="options">
+      <label class="option-label" data-q="5" data-val="A">
+        <input type="radio" name="q5" value="A">
+        <span class="option-letter">A</span>
+        <span class="option-text">There is no difference</span>
+      </label>
+      <label class="option-label" data-q="5" data-val="B">
+        <input type="radio" name="q5" value="B">
+        <span class="option-letter">B</span>
+        <span class="option-text">Assignment sells your contract rights to a buyer; Double Close means you buy first, then sell immediately</span>
+      </label>
+      <label class="option-label" data-q="5" data-val="C">
+        <input type="radio" name="q5" value="C">
+        <span class="option-letter">C</span>
+        <span class="option-text">Double Close is for agents only; Assignment is for wholesalers</span>
+      </label>
+      <label class="option-label" data-q="5" data-val="D">
+        <input type="radio" name="q5" value="D">
+        <span class="option-letter">D</span>
+        <span class="option-text">Assignment requires a license; Double Close does not</span>
+      </label>
+    </div>
+    <div class="feedback" id="fb-5">With an Assignment, you transfer your contract rights to the end buyer — simple and clean. A Double Close means you actually purchase the property first, then immediately resell it. Both are legitimate; Double Close hides your spread from the seller.</div>
+    <div class="q-divider"></div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="question-block" id="qblock-6">
+    <div class="question-number">Question 6 of 7</div>
+    <div class="question-text">When talking to a distressed seller, what is the recommended talk-to-listen ratio?</div>
+    <div class="options">
+      <label class="option-label" data-q="6" data-val="A">
+        <input type="radio" name="q6" value="A">
+        <span class="option-letter">A</span>
+        <span class="option-text">50/50 — equal conversation</span>
+      </label>
+      <label class="option-label" data-q="6" data-val="B">
+        <input type="radio" name="q6" value="B">
+        <span class="option-letter">B</span>
+        <span class="option-text">80% talk, 20% listen — control the conversation</span>
+      </label>
+      <label class="option-label" data-q="6" data-val="C">
+        <input type="radio" name="q6" value="C">
+        <span class="option-letter">C</span>
+        <span class="option-text">20% talk, 80% listen — let them tell you the pain</span>
+      </label>
+      <label class="option-label" data-q="6" data-val="D">
+        <input type="radio" name="q6" value="D">
+        <span class="option-letter">D</span>
+        <span class="option-text">100% talk — deliver your pitch fast</span>
+      </label>
+    </div>
+    <div class="feedback" id="fb-6">Listen 80%, talk 20%. The seller's pain is your intel. Let them talk — every detail they share gets you closer to a deal that solves their real problem.</div>
+    <div class="q-divider"></div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="question-block" id="qblock-7">
+    <div class="question-number">Question 7 of 7</div>
+    <div class="question-text">Which of the following is NOT part of the MARWOC Ethical Code?</div>
+    <div class="options">
+      <label class="option-label" data-q="7" data-val="A">
+        <input type="radio" name="q7" value="A">
+        <span class="option-letter">A</span>
+        <span class="option-text">Always tell the truth about offers, timelines, and capabilities</span>
+      </label>
+      <label class="option-label" data-q="7" data-val="B">
+        <input type="radio" name="q7" value="B">
+        <span class="option-letter">B</span>
+        <span class="option-text">Use urgency and pressure to get sellers to sign quickly</span>
+      </label>
+      <label class="option-label" data-q="7" data-val="C">
+        <input type="radio" name="q7" value="C">
+        <span class="option-letter">C</span>
+        <span class="option-text">Protect the reputation — bad word of mouth kills business</span>
+      </label>
+      <label class="option-label" data-q="7" data-val="D">
+        <input type="radio" name="q7" value="D">
+        <span class="option-letter">D</span>
+        <span class="option-text">Treat everyone like you'd want your grandma treated</span>
+      </label>
+    </div>
+    <div class="feedback" id="fb-7">MARWOC never uses pressure tactics. The deal speaks for itself. High-pressure closing is the opposite of the ethical standard — it's also the fastest way to burn your reputation in this business.</div>
+  </div>
+
+</div><!-- /quiz-body -->
+
+<!-- SCORE PANEL -->
+<div class="score-panel" id="scorePanel">
+  <div class="score-top">
+    <div class="score-number" id="scoreNum">0<span>/7</span></div>
+    <div class="score-details">
+      <div class="score-label">Mission Score</div>
+      <div class="score-headline" id="scoreHeadline">—</div>
+      <div class="score-sub" id="scoreSub">—</div>
+    </div>
+  </div>
+  <div class="score-bar-wrap">
+    <div class="score-bar-fill" id="scoreBar"></div>
+  </div>
+</div>
+
+<!-- SUBMIT ZONE -->
+<div class="submit-zone">
+  <button class="btn-submit" id="btnSubmit" onclick="submitQuiz()">Submit Quiz</button>
+  <button class="btn-reset" id="btnReset" onclick="resetQuiz()">Retake</button>
+  <span class="unanswered-note" id="unansweredNote">Answer all 7 questions to submit.</span>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-left">We Serve Together | We Earn Together</div>
+  <div class="footer-right">MARWOC — Clear To Close Academy | FTF Operator Program</div>
+</div>
+
+<script>
+  const ANSWERS = { 1:'B', 2:'C', 3:'B', 4:'C', 5:'B', 6:'C', 7:'B' };
+
+  // Auto-fill today's date
+  const today = new Date();
+  document.getElementById('studentDate').value =
+    today.getFullYear() + '-' +
+    (today.getMonth()+1).toString().padStart(2,'0') + '-' +
+    today.getDate().toString().padStart(2,'0');
+
+  // Option click handler
+  document.querySelectorAll('.option-label').forEach(label => {
+    label.addEventListener('click', function() {
+      const q = this.dataset.q;
+      // Deselect all in group
+      document.querySelectorAll(`.option-label[data-q="${q}"]`).forEach(l => l.classList.remove('selected'));
+      // Select this
+      this.classList.add('selected');
+      this.querySelector('input[type="radio"]').checked = true;
+    });
+  });
+
+  function getAnswered() {
+    let count = 0;
+    for (let i = 1; i <= 7; i++) {
+      if (document.querySelector(`input[name="q${i}"]:checked`)) count++;
+    }
+    return count;
+  }
+
+  function submitQuiz() {
+    const answered = getAnswered();
+    const note = document.getElementById('unansweredNote');
+    if (answered < 7) {
+      note.style.display = 'inline';
+      setTimeout(() => note.style.display = 'none', 3000);
+      return;
+    }
+    note.style.display = 'none';
+
+    let score = 0;
+
+    for (let i = 1; i <= 7; i++) {
+      const selected = document.querySelector(`input[name="q${i}"]:checked`);
+      const selectedVal = selected ? selected.value : null;
+      const correct = ANSWERS[i];
+
+      // Lock all options
+      document.querySelectorAll(`.option-label[data-q="${i}"]`).forEach(label => {
+        label.classList.add('locked');
+        const val = label.dataset.val;
+        label.classList.remove('selected');
+        if (val === correct) {
+          label.classList.add('correct');
+        } else if (val === selectedVal && selectedVal !== correct) {
+          label.classList.add('wrong');
+        }
+      });
+
+      // Show feedback
+      document.getElementById(`fb-${i}`).classList.add('show');
+
+      if (selectedVal === correct) score++;
+    }
+
+    // Show score
+    const pct = Math.round((score / 7) * 100);
+    document.getElementById('scoreNum').innerHTML = `${score}<span>/7</span>`;
+
+    let headline, sub;
+    if (score === 7) {
+      headline = 'Mission Complete — 100%';
+      sub = 'Flawless execution. You know the fundamentals cold. Move to Phase 2.';
+    } else if (score >= 5) {
+      headline = 'Strong Performance';
+      sub = `${pct}% — Solid foundation. Review the questions you missed before advancing.`;
+    } else if (score >= 3) {
+      headline = 'Needs Reinforcement';
+      sub = `${pct}% — Review Phase 1 material and retake before moving forward.`;
+    } else {
+      headline = 'Back to the Basics';
+      sub = `${pct}% — Return to Phase 1 training. Master the foundation before advancing.`;
+    }
+
+    document.getElementById('scoreHeadline').textContent = headline;
+    document.getElementById('scoreSub').textContent = sub;
+
+    const panel = document.getElementById('scorePanel');
+    panel.classList.add('show');
+
+    setTimeout(() => {
+      document.getElementById('scoreBar').style.width = pct + '%';
+    }, 100);
+
+    document.getElementById('btnSubmit').disabled = true;
+    document.getElementById('btnReset').style.display = 'inline-block';
+
+    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function resetQuiz() {
+    // Uncheck all
+    document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+    // Remove all classes
+    document.querySelectorAll('.option-label').forEach(l => {
+      l.classList.remove('selected','correct','wrong','locked');
+    });
+    // Hide feedback
+    document.querySelectorAll('.feedback').forEach(f => f.classList.remove('show'));
+    // Hide score
+    document.getElementById('scorePanel').classList.remove('show');
+    document.getElementById('scoreBar').style.width = '0%';
+    // Reset buttons
+    document.getElementById('btnSubmit').disabled = false;
+    document.getElementById('btnReset').style.display = 'none';
+    // Scroll top
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
